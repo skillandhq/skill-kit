@@ -1,0 +1,60 @@
+{
+  "name": "@skilland/skill-kit",
+  "version": "0.1.0",
+  "description": "The open-source CLI, security scanner, packager, and GitHub Action for AI Agent Skills (SKILL.md).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/skillandhq/skill-kit.git"
+  },
+  "homepage": "https://skilland.app/tools",
+  "bugs": {
+    "url": "https://github.com/skillandhq/skill-kit/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "skill-md",
+    "claude-code",
+    "codex",
+    "cursor",
+    "security-scanner",
+    "linter",
+    "sarif",
+    "github-action"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "skill-kit": "./dist/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "action.yml",
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0"
+  }
+}

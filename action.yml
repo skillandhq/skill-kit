@@ -1,0 +1,37 @@
+name: "Skilland Skill Kit — SKILL.md Lint & Security Scan"
+description: "Validate SKILL.md specification, check Claude upload limits, and scan AI Agent Skills for security risks and capabilities."
+author: "Skilland"
+branding:
+  icon: "shield"
+  color: "teal"
+inputs:
+  path:
+    description: "Skill directory, SKILL.md file, or repository root containing skills to scan."
+    required: false
+    default: "."
+  fail-on:
+    description: "Minimum severity that fails the workflow: critical | warning | none."
+    required: false
+    default: "critical"
+  allow-domains:
+    description: "Comma-separated extra domains allowed in skill scripts (e.g. api.example.com,cdn.example.com)."
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional output path to write a SARIF 2.1.0 report for GitHub Code Scanning."
+    required: false
+    default: ""
+outputs:
+  verdict:
+    description: "Overall verdict across checked skills: passed, warning, or blocked."
+  skills-checked:
+    description: "Total number of skills checked."
+  critical-count:
+    description: "Total critical security findings + spec errors."
+  warning-count:
+    description: "Total security warnings + spec warnings."
+  sarif-file:
+    description: "Path to the generated SARIF file, when requested."
+runs:
+  using: "node20"
+  main: "dist/action.mjs"
